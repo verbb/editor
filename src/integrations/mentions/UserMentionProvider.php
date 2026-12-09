@@ -54,15 +54,18 @@ class UserMentionProvider implements MentionProviderInterface
         }
 
         // Search name fields directly: Craft's search index also covers email addresses.
+        // PostgreSQL's LIKE is case-sensitive where MySQL's default collations aren't, so it uses ILIKE
+        // as Craft's own searches do.
+        $like = Craft::$app->getDb()->getIsPgsql() ? 'ilike' : 'like';
         $nameMatches = [
             'or',
-            ['like', 'users.fullName', $query],
-            ['like', 'users.firstName', $query],
-            ['like', 'users.lastName', $query],
+            [$like, 'users.fullName', $query],
+            [$like, 'users.firstName', $query],
+            [$like, 'users.lastName', $query],
         ];
 
         if (!Craft::$app->getConfig()->getGeneral()->useEmailAsUsername) {
-            $nameMatches[] = ['and', ['like', 'users.username', $query], ['not like', 'users.username', '@']];
+            $nameMatches[] = ['and', [$like, 'users.username', $query], ['not like', 'users.username', '@']];
         }
 
         $users->andWhere($nameMatches);

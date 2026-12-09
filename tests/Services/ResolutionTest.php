@@ -150,6 +150,18 @@ it('searches name fields only and returns references', function () {
     expect($mentions->search(Factory::EMAIL_DOMAIN, mentionConfig()))->toBe([]);
 });
 
+it('searches names regardless of case', function () {
+    $casey = Factory::user(['fullName' => 'Casey Foldcase']);
+    $viewer = Factory::user(['fullName' => 'Viewer']);
+    viewAs($viewer);
+    $mentions = Editor::getInstance()->getMentions();
+    $expected = [['id' => (int)$casey->id, 'type' => User::class, 'label' => 'Casey Foldcase']];
+
+    // PostgreSQL compares LIKE case-sensitively, where MySQL's collations don't.
+    expect($mentions->search('casey fold', mentionConfig()))->toBe($expected);
+    expect($mentions->search('FOLDCASE', mentionConfig()))->toBe($expected);
+});
+
 it('never searches or publishes an email used as a username', function () {
     $viewer = Factory::user(['fullName' => 'Viewer']);
     $email = 'namedless' . bin2hex(random_bytes(3)) . '@' . Factory::EMAIL_DOMAIN;
