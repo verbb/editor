@@ -43,7 +43,8 @@
             "craftcms/plugin-installer": true,
             "pestphp/pest-plugin": true,
             "yiisoft/yii2-composer": true
-        }
+        },
+        "sort-packages": true
     },
     "scripts": {
         "test": "./vendor/bin/pest --bootstrap tests/bootstrap-craft.php -c phpunit.craft.xml tests/Services --exclude-group=slow --exclude-group=perf",
