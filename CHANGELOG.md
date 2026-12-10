@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 - 2026-12-10
 
 ### Fixed
 - Fix mention suggestions only matching names typed in the same case on PostgreSQL.
