@@ -296,9 +296,9 @@ A provider that only serves files, such as one that delivers them through a priv
 
 ### Upload Safety
 
-Every upload through Editor passes `verbb\editor\helpers\UploadSafety`, whatever the context allows. It refuses SVG, HTML, XML, script and program files by name and by contents, any file whose contents don't match its extension, and TIFF images. It removes images' metadata, including where a photo was taken, and turns a photo upright first when Craft's `rotateImagesOnUploadByExifData` is on. HEIC and AVIF images are stripped with ImageMagick when PHP has the Imagick extension and refused when it doesn't.
+Every upload through Editor passes `verbb\editor\helpers\UploadSafety`, whatever the context allows. It refuses SVG, HTML, XML, script and program files by name and by contents, any file whose contents don't match its extension, and TIFF images. It removes images' metadata, including where a photo was taken, and turns a photo upright first when Craft's `rotateImagesOnUploadByExifData` is on. HEIC and AVIF images are stripped with ImageMagick when PHP has the Imagick extension and refused when it doesn't. A script extension inside a filename becomes part of the name, so `photo.php.jpg` is stored as `photo-php.jpg`.
 
-Uploads that don't go through Editor, such as a front-end Assets field on your plugin's form, can get the same treatment. `check()` cleans the file in place and sets its `type` from its contents, or throws `verbb\editor\errors\UploadRefusedException`. Its message is safe to show, and its `reason` is one of the class's `REASON_*` constants, for when you'd rather show your own message:
+Uploads that don't go through Editor, such as a front-end Assets field on your plugin's form, can get the same treatment. `check()` cleans the file in place, sets its `type` from its contents and makes its `name` safe to store, or throws `verbb\editor\errors\UploadRefusedException`. Its message is safe to show, and its `reason` is one of the class's `REASON_*` constants, for when you'd rather show your own message:
 
 ```php
 use verbb\editor\errors\UploadRefusedException;

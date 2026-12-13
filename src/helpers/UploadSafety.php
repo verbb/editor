@@ -5,6 +5,7 @@ use verbb\editor\errors\UploadRefusedException;
 
 use Craft;
 use craft\base\Fs;
+use craft\helpers\Assets;
 use craft\helpers\FileHelper;
 
 use yii\web\UploadedFile;
@@ -20,6 +21,8 @@ use Throwable;
  *   browser can run them from the upload volume's address.
  * - The file's real type, read from its contents, must match its extension, so a page can't be passed
  *   off as an image or a document.
+ * - A script extension inside the filename becomes part of the name, so `photo.php.jpg` is stored as
+ *   `photo-php.jpg`.
  * - Images lose their metadata, including where they were taken, before they're stored. A phone photo
  *   is turned the way it was taken first, since that's in the metadata too. TIFF images are refused, and
  *   HEIC and AVIF are accepted only when ImageMagick can strip them.
@@ -33,7 +36,8 @@ final class UploadSafety
 
     /**
      * Check `$file` and clean it in place, or refuse it with an `UploadRefusedException` saying why. On
-     * success, `$file->type` is the type read from its contents and `$file->size` its size after cleaning.
+     * success, `$file->type` is the type read from its contents and `$file->size` its size after cleaning,
+     * and `$file->name` is safe to store.
      * A file that's already clean is left exactly as it is, so checking one again doesn't change it.
      */
     public static function check(UploadedFile $file): void
@@ -47,6 +51,8 @@ final class UploadSafety
         if ($extension === '' || self::isBlockedExtension($extension)) {
             throw new UploadRefusedException(Craft::t('editor', 'File type is not permitted.'), UploadRefusedException::REASON_FILE_TYPE);
         }
+
+        $file->name = self::_withoutInnerScriptExtensions((string)$file->name);
 
         // What the file is, from its contents alone: a name can say anything.
         $actual = FileHelper::getMimeType($file->tempName, null, false);
@@ -144,6 +150,19 @@ final class UploadSafety
     }
 
     /**
+     * `photo.php.jpg` as `photo-php.jpg`, because some web servers run a file as a script when a script
+     * extension appears anywhere in its name. Other names are returned as they are.
+     */
+    private static function _withoutInnerScriptExtensions(string $name): string
+    {
+        // Craft removes some characters when it saves the file, which can leave a script extension behind.
+        $prepared = Assets::prepareAssetName($name, preventPluginModifications: true);
+        $safe = preg_replace('/\.(?=(?:' . implode('|', self::SCRIPT_EXTENSIONS) . ')\.)/i', '-', $prepared);
+
+        return is_string($safe) && $safe !== $prepared ? $safe : $name;
+    }
+
+    /**
      * Whether `$extension` names what the contents are. Office documents and other ZIP-based formats
      * are read as ZIP files, and text formats such as CSV are often read as plain text.
      */
@@ -206,6 +225,12 @@ final class UploadSafety
         'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phar', 'phps',
         'asp', 'aspx', 'jsp', 'cgi', 'pl', 'py', 'rb', 'sh', 'bash', 'zsh', 'ps1',
         'exe', 'dll', 'com', 'bat', 'cmd', 'msi', 'scr', 'app', 'dmg',
+    ];
+
+    /** Extensions a web server may run as a script even when they aren't last in a filename. */
+    private const SCRIPT_EXTENSIONS = [
+        'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phar', 'phps',
+        'asp', 'aspx', 'jsp', 'cgi', 'pl', 'py', 'rb', 'sh', 'shtml',
     ];
 
     /** Content types refused whatever a file's name says, besides any `+xml` or JavaScript type. */

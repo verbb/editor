@@ -280,3 +280,36 @@ it('refuses every upload while Craft’s temporary upload filesystem has public 
         craft\helpers\FileHelper::removeDirectory($path);
     }
 });
+
+it('turns a script extension inside a filename into part of the name', function (string $name, string $expected) {
+    $file = safetyFile($name, Factory::pngBytes());
+
+    try {
+        UploadSafety::check($file);
+        expect($file->name)->toBe($expected);
+
+        // Checking again changes nothing.
+        UploadSafety::check($file);
+        expect($file->name)->toBe($expected);
+    } finally {
+        @unlink($file->tempName);
+    }
+})->with([
+    'script' => ['photo.php.png', 'photo-php.png'],
+    'any case' => ['photo.PhTml.png', 'photo-PhTml.png'],
+    'more than one' => ['photo.php.asp.v2.png', 'photo-php-asp.v2.png'],
+    'hidden by a character Craft removes' => ['photo.p?hp.png', 'photo-php.png'],
+    'domain name' => ['example.com.png', 'example.com.png'],
+    'ordinary dots' => ['Report v1.2 final.png', 'Report v1.2 final.png'],
+    'name starting with the word' => ['php.notes.png', 'php.notes.png'],
+]);
+
+it('stores an upload without a script extension inside its filename', function () {
+    $user = Factory::user();
+    Craft::$app->getUser()->setIdentity($user);
+
+    $result = Editor::getInstance()->getAssets()->upload(safetyFile('photo.php.png', Factory::pngBytes()), safetyContext(['png']), 'inlineImage');
+    $asset = Asset::find()->id($result['id'])->status(null)->one();
+
+    expect($asset->getFilename())->toEndWith('photo-php.png')->not->toContain('.php');
+});
