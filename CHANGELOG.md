@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 - 2026-12-19
 
 ### Changed
 - Improved the safety checks on uploaded filenames.
