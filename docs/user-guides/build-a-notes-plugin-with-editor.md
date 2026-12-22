@@ -47,7 +47,6 @@ For signing in, set `'loginPath' => 'login'` in `config/general.php`, then creat
     <form method="post">
         {{ csrfInput() }}
         {{ actionInput('users/login') }}
-        {{ redirectInput(craft.app.request.getQueryParam('return') ?? siteUrl) }}
 
         {% if errorMessage is defined %}
             <p>{{ errorMessage }}</p>
@@ -59,6 +58,8 @@ For signing in, set `'loginPath' => 'login'` in `config/general.php`, then creat
     </form>
 {% endblock %}
 ```
+
+The form doesn't set a redirect. After signing in, a member goes back to the page that asked them to sign in, or to the address in Craft's [`postLoginRedirect`](https://craftcms.com/docs/5.x/reference/config/general.html#postloginredirect) setting, which is your homepage by default. Don't pass an address from the query string to `redirectInput()`, because a link could then choose where a member lands, and Craft would treat any braces in that address as template code.
 
 ## How the Pieces Fit Together
 
