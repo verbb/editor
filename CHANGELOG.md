@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Update TipTap to 3.35.3.
+
 ## 1.0.3 - 2026-12-23
 
 ### Removed

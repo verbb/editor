@@ -79,7 +79,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/core 3.35.0
+@tiptap/core 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -106,7 +106,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-blockquote 3.35.0
+@tiptap/extension-blockquote 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -133,7 +133,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-bold 3.35.0
+@tiptap/extension-bold 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -160,7 +160,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-code 3.35.0
+@tiptap/extension-code 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -187,7 +187,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-document 3.35.0
+@tiptap/extension-document 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -214,7 +214,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-hard-break 3.35.0
+@tiptap/extension-hard-break 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -241,7 +241,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-heading 3.35.0
+@tiptap/extension-heading 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -268,7 +268,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-italic 3.35.0
+@tiptap/extension-italic 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -295,7 +295,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-link 3.35.0
+@tiptap/extension-link 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -322,7 +322,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-list 3.35.0
+@tiptap/extension-list 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -349,7 +349,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-mention 3.35.0
+@tiptap/extension-mention 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -376,7 +376,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-paragraph 3.35.0
+@tiptap/extension-paragraph 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -403,7 +403,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-strike 3.35.0
+@tiptap/extension-strike 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -430,7 +430,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extension-text 3.35.0
+@tiptap/extension-text 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -457,7 +457,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/extensions 3.35.0
+@tiptap/extensions 3.35.3
 License declared by package: MIT
 MIT License
 
@@ -484,7 +484,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-@tiptap/suggestion 3.35.0
+@tiptap/suggestion 3.35.3
 License declared by package: MIT
 MIT License
 

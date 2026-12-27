@@ -10,6 +10,6 @@
         "@verbb/editor": "*"
     },
     "devDependencies": {
-        "vite": "^8.0.10"
+        "vite": "^8.3.8"
     }
 }
