@@ -1,6 +1,6 @@
 {
     "name": "@verbb/editor",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "Rich-text editing for Craft CMS front ends, paired with the verbb/editor Composer library.",
     "keywords": [
         "craftcms",
