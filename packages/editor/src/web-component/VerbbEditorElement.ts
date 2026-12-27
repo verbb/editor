@@ -96,7 +96,7 @@ function changedControl(control: HTMLInputElement | HTMLSelectElement | HTMLText
 
 export class VerbbEditorElement extends VerbbEditorInputElement {
     static get observedAttributes(): string[] {
-        return [...super.observedAttributes, 'submit-label', 'limit', 'draft-key', 'enter-submits', 'bare', 'collapsible', 'busy', 'reply-to'];
+        return [...super.observedAttributes, 'submit-label', 'limit', 'draft-key', 'enter-submits', 'allow-empty', 'bare', 'collapsible', 'busy', 'reply-to'];
     }
 
     private _slotted: Record<Slot, Node[]> = { header: [], above: [], actions: [], footer: [] };
@@ -176,7 +176,7 @@ export class VerbbEditorElement extends VerbbEditorInputElement {
             return;
         }
 
-        if (['limit', 'draft-key', 'bare', 'collapsible'].includes(name)) {
+        if (['limit', 'draft-key', 'allow-empty', 'bare', 'collapsible'].includes(name)) {
             this._renderState();
 
             return;
@@ -186,8 +186,9 @@ export class VerbbEditorElement extends VerbbEditorInputElement {
     }
 
     /**
-     * Submits as the editor's own Post button does: nothing happens while it's empty, too long or
-     * uploading. An `editor-submit` event comes first and can be cancelled; then the form submits.
+     * Submits as the editor's own Post button does: nothing happens while it's empty (unless
+     * `allow-empty` is set), too long or uploading. An `editor-submit` event comes first and can be
+     * cancelled; then the form submits.
      */
     requestSubmit(): void {
         if (!this._editor || this._isBusy()) return;
@@ -531,8 +532,8 @@ export class VerbbEditorElement extends VerbbEditorInputElement {
         const editor = this._editor;
 
         if (!editor) return '';
-        // A GIF can be posted on its own.
-        if (editor.isEmpty() && !editor.getGif()) return labels.writeFirst;
+        // A GIF can be posted on its own, and so can whatever a host with `allow-empty` holds, such as files.
+        if (editor.isEmpty() && !editor.getGif() && !this.hasAttribute('allow-empty')) return labels.writeFirst;
 
         const over = this._over();
 

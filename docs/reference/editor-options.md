@@ -423,6 +423,7 @@ Both `<verbb-editor>` and `<verbb-editor-input>` take these attributes. An attri
 | `limit` | A character limit, counted as [`getTextLength()`](#gettextlength) counts. A ring appears at 80% and counts down the rest, and over the limit the editor won't submit. |
 | `draft-key` | Saves an unfinished post in this browser and brings it back on the next visit, with **Discard** to start again. Include the person and what they're replying to in the key. |
 | `enter-submits` | <kbd>Enter</kbd> posts and <kbd>Shift+Enter</kbd> starts a new line, except in lists and while choosing a mention |
+| `allow-empty` | Lets the editor post with no text, for when your own code has something else to send, such as files. The document is then an empty string. Leave `required` off, or the form still won't submit. |
 | `collapsible` | Stays one line tall until someone clicks into it, and closes again if they leave it empty |
 | `bare` | No border or background, for a page that already draws the card |
 | `busy` | Read-only, with “Posting…” on the Post button, while your code posts |

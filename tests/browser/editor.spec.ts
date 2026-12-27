@@ -907,6 +907,27 @@ test.describe('<verbb-editor>', () => {
         expect(await submits(page)).toBe(2);
     });
 
+    test('posts without text while the host allows it', async ({ page }) => {
+        await openPage(page, form('enter-submits submit-label="Send"'));
+        await trackSubmits(page);
+
+        const post = page.getByRole('button', { name: 'Send' });
+        const allow = (on: boolean) => page.evaluate((value) => document.querySelector('verbb-editor')!.toggleAttribute('allow-empty', value), on);
+
+        await allow(true);
+        await expect(post).toHaveAttribute('aria-disabled', 'false');
+        await post.click();
+        expect(await submits(page)).toBe(1);
+        await textbox(page).click();
+        await page.keyboard.press('Enter');
+        expect(await submits(page)).toBe(2);
+
+        await allow(false);
+        await expect(post).toHaveAttribute('aria-disabled', 'true');
+        await page.keyboard.press('Enter');
+        expect(await submits(page)).toBe(2);
+    });
+
     test('holds a post over the limit, natively too', async ({ page }) => {
         await openPage(page, form('limit="10"', '<button slot="actions" type="submit">Send</button>'));
         await trackSubmits(page);

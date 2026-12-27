@@ -8,7 +8,7 @@ Write something below and post it with the **Reply** button or <kbd>⌘↵</kbd>
 
 <EditorDemo scenario="comment" draft="posting" />
 
-While your code is posting, the editor is read-only and the button says "Posting…". Afterwards the form resets, which clears the text and the draft. While the editor is empty, over its limit, still uploading or holding a failed upload, posting does nothing and the editor says why instead.
+While your code is posting, the editor is read-only and the button says "Posting…". Afterwards the form resets, which clears the text and the draft. While the editor is empty (unless it has [`allow-empty`](#posting-without-text)), over its limit, still uploading or holding a failed upload, posting does nothing and the editor says why instead.
 
 This demo sets the attributes below. In a Twig template, `options` would hold your context's [`browserOptions()`](../developers/craft-integration.md#put-an-editor-on-a-page), and `comment` the comment being replied to.
 
@@ -63,6 +63,17 @@ element.addEventListener('editor-submit', async (event) => {
     }
 });
 ```
+
+## Posting Without Text
+
+If your plugin handles its own files beside the editor, someone may want to send a photo with nothing written. Add `allow-empty` while there's a file to send, and take it off again when there isn't, so an empty post is still held.
+
+```js
+// `files` is your own list of chosen files.
+element.toggleAttribute('allow-empty', files.length > 0);
+```
+
+`event.detail.value` is an empty string when there's no text. A chosen GIF can always be posted on its own. Your server should still refuse a post with nothing in it.
 
 ## Chat Messages
 

@@ -352,6 +352,40 @@ describe('<verbb-editor>', () => {
         expect(submit).toHaveBeenCalledOnce();
     });
 
+    it('posts while empty only when the host allows it', () => {
+        const element = editorElement('', { 'submit-label': 'Send', limit: '5', 'enter-submits': '' });
+        const intercept = vi.fn((event: Event) => event.preventDefault());
+
+        element.addEventListener('editor-submit', intercept);
+
+        const button = element.querySelector<HTMLButtonElement>('.verbb-editor__submit')!;
+
+        // A host turns this on once it holds something else to post, such as a file.
+        element.setAttribute('allow-empty', '');
+        expect(button.getAttribute('aria-disabled')).toBe('false');
+        expect(button.hasAttribute('aria-description')).toBe(false);
+        expect(button.dataset.tip).toBe('Send');
+        button.click();
+        expect(intercept).toHaveBeenCalledOnce();
+        expect(intercept.mock.calls[0][0]).toMatchObject({ detail: { value: '', json: [] } });
+
+        element.editor!.tiptap.view.dom.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+        expect(intercept).toHaveBeenCalledTimes(2);
+
+        // The other reasons to hold Post still apply.
+        element.editor!.setContent('Too long');
+        expect(button.getAttribute('aria-disabled')).toBe('true');
+        button.click();
+        expect(intercept).toHaveBeenCalledTimes(2);
+
+        element.editor!.setContent('');
+        element.removeAttribute('allow-empty');
+        expect(button.getAttribute('aria-disabled')).toBe('true');
+        expect(button.dataset.tip).toBe('Write something first.');
+        button.click();
+        expect(intercept).toHaveBeenCalledTimes(2);
+    });
+
     it('counts a limit the way the server counts text length', () => {
         const paragraph = (text: string) => ({ type: 'paragraph', content: [{ type: 'text', text }] });
 

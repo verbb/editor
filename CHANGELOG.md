@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Add an `allow-empty` attribute to `<verbb-editor>`, so a post can be sent without text when it has something else, such as files.
+
 ### Changed
 - Update TipTap to 3.35.3.
 
